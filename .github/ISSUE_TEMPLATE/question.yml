@@ -1,0 +1,70 @@
+name: Question
+description: A question to a stakeholder that blocks or shapes work
+type: Question
+labels: [needs-triage]
+projects: [Moneytun-LLC/3]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One question per issue. Write it so the stakeholder can answer without technical context.
+        Assign the issue to the team member who owns the question. Mark every task that waits for the answer as **blocked by** this issue.
+        Legal questions: the text lives in the legal question registry; here give only the registry numbers (see the planning README).
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Plain words, no technical context. What exactly must be decided or confirmed?
+    validations:
+      required: true
+  - type: dropdown
+    id: ask-of
+    attributes:
+      label: Ask of
+      description: Who answers. Set the same value in the Project field Ask of during triage.
+      options:
+        - Owner
+        - Business
+        - Compliance
+        - Legal
+        - Finance
+        - Operations
+        - Vendor
+        - Legacy team
+    validations:
+      required: true
+  - type: input
+    id: need-by
+    attributes:
+      label: Need by
+      description: Date the answer is needed, YYYY-MM-DD. Also set the Project field Need by.
+      placeholder: "2026-12-15"
+    validations:
+      required: true
+  - type: textarea
+    id: blocks
+    attributes:
+      label: What it blocks
+      description: Issues, releases or decisions that wait for the answer, and what happens if it is late.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Answer options
+      description: Possible answers with their consequences, if known. Helps the stakeholder answer quickly.
+  - type: input
+    id: registry
+    attributes:
+      label: Legal registry numbers
+      description: Only for Legal questions, e.g. 10.3, 10.4.
+  - type: textarea
+    id: answer
+    attributes:
+      label: Answer
+      description: Leave as is when opening. Fill in (or copy into a comment) before closing the issue.
+      value: |
+        - Answered by:
+        - Date:
+        - Answer:
+        - Needs an ADR or a decision log entry: yes / no

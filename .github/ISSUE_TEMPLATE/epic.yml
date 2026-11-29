@@ -1,0 +1,59 @@
+name: Epic
+description: A large body of work that is split into sub-issues
+type: Epic
+labels: [needs-triage]
+projects: [Moneytun-LLC/3]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An epic describes an outcome. Create the work itself as sub-issues (Task, Bug, Question) in the repositories that do it.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What changes for users or the business when this is done.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done criteria
+      description: How we know the epic is finished. One checkable line per criterion.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      description: Program phase. Set the same value in the Project field Stage during triage.
+      options:
+        - P0 Business validation
+        - P1 Prototype and services
+        - P2 C01 lifecycle
+        - P3 Limited pilot
+        - P4 Expansion
+        - P5 New markets and products
+    validations:
+      required: true
+  - type: textarea
+    id: repos
+    attributes:
+      label: Affected repositories and services
+      placeholder: e.g. gitops-repo, moneytun-legacy-mocks
+  - type: input
+    id: plan
+    attributes:
+      label: Intent, spec or plan
+      description: Link to the dev-docs document, if there is one.
+  - type: dropdown
+    id: docs
+    attributes:
+      label: Documentation
+      options:
+        - Docs update needed
+        - No docs change
+    validations:
+      required: true

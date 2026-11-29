@@ -1,0 +1,59 @@
+name: Bug
+description: Something does not work as expected
+type: Bug
+labels: [needs-triage]
+projects: [Moneytun-LLC/3]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include error text or logs. Remove secrets and customer data first.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Production
+        - Stage stand
+        - Test stand
+        - Dev stand
+        - Personal stand
+        - Legacy acceptance stand
+        - Local workspace
+        - Other (describe below)
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Critical = money, customer data or compliance at risk, or production down.
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Version and other context
+      description: Commit, image tag, browser, account type, anything else that helps.
